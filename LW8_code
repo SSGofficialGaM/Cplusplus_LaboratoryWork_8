@@ -1,0 +1,91 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main()
+{
+    //Task 1
+    const int m = 12;
+    int num;
+    
+    int arr[m] = {};
+    cout << "Enter the numbers you want to add to an array: ";
+    
+    for (int i = 0; i < m; i++) {
+        cout << i + 1 << ". ";
+        cin >> num;
+        
+        arr[i] = num;
+    }
+    cout << endl;
+    
+    sort(arr, arr + m);
+    cout << "Sorted array with increasing values: ";
+    
+    for (int j = 0; j < m; j++) {
+        cout << arr[j] << " ";
+    }
+    cout << endl;
+    
+    sort(arr, arr + m, greater<int>());
+    cout << "Sorted array with decreasing values: ";
+    
+    for (int k = 0; k < m; k++) {
+        cout << arr[k] << " ";
+    }
+    
+    //Task 2
+    int len;
+    
+    cout << "Enter an array length you'd like to set: ";
+    cin >> len;
+    
+    if (len > 0) {
+        int arr[len] = {};
+        int arr_num;
+        
+        cout << "Enter the numbers you want to add to an array: ";
+        
+        for (int i = 0; i < len; i++) {
+            cout << i + 1 << ". ";
+            cin >> arr_num;
+            
+            arr[i] = arr_num;
+        }
+        cout << endl;
+        
+        cout << "A prepared raw array: ";
+        
+        for (int j = 0; j < len; j++) {
+            cout << arr[j] << " ";
+        }
+        cout << endl;
+        
+        int firMaxElIndex = 0;
+        for (int k = 1; k < len; k++) {
+            if (arr[firMaxElIndex] < arr[k]) {
+                firMaxElIndex = k;
+            }
+            else {
+                continue;
+            }
+        }
+        
+        for (int l = 0; l < firMaxElIndex; l++) {
+            if (arr[l] < 0) {
+                arr[l] = 0;
+            }
+            else {
+                continue;
+            }
+        }
+        
+        cout << "A modified array: ";
+        for (int m = 0; m < len; m++) {
+            cout << arr[m] << " ";
+        }
+    }
+    else {
+        cout << "Error! You have to enter a valid array length.";
+    }
+}
